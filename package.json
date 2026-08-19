@@ -1,0 +1,32 @@
+{
+  "name": "livedoc",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "LiveDoc — real-time collaborative rich-text editor (React + Tiptap + Yjs + WebSocket)",
+  "workspaces": [
+    "server",
+    "client"
+  ],
+  "scripts": {
+    "dev": "concurrently -n server,client -c cyan,magenta \"npm:dev:server\" \"npm:dev:client\"",
+    "dev:server": "npm run dev --workspace server",
+    "dev:client": "npm run dev --workspace client",
+    "build": "npm run build --workspace client && npm run build --workspace server",
+    "start": "npm run start --workspace server",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "typecheck": "npm run typecheck --workspace server && npm run typecheck --workspace client",
+    "db:up": "docker compose up -d",
+    "db:down": "docker compose down",
+    "acceptance": "node scripts/acceptance.mjs"
+  },
+  "devDependencies": {
+    "concurrently": "^10.0.5",
+    "typescript": "^5.9.3",
+    "vitest": "^4.1.11"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
